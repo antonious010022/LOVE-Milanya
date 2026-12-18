@@ -207,8 +207,8 @@ const LOVE_CONFIG = {
         { name: "Nancy Ajram - Ya Salam  ", src: "https://archive.org/download/1222_20260621/Ya_Salam.mp3", message: "بالعين ولا الايدين يا بت انطقيييي " },
         { name: "Amr Diab  -  Ya Kinzy", src: "https://archive.org/download/1222_20260621/Ya_Kinzy.mp3", message: "يا كنزي وكل ما لياااا 🫂🫂🫂🫂" },
         { name: "Yazan Haifawi -   Wainek Min Zaman ", src: "https://archive.org/download/1222_20260621/Yazan%20Haifawi%20-%20Wainek%20Min%20Zaman.mp3", message: "لو يرجع فينا الزمان ما بخلي ولا مكان بقلب عليكي كل عمان" },
-        {name: "Yazan Haifawi -   Wainek Min Zaman ", src: "https://ia601409.us.archive.org/13/items/howeh.-el.-hob.-.-adham.-nabuls/Howeh.El.Hob.-.Adham.Nabuls.mp3", message: "🥹🥹🥹🥹" },
-        {name: "Yazan Haifawi -   Wainek Min Zaman ", src: "https://ia600805.us.archive.org/32/items/02.-el-lilady-audio/02.El-Lilady_audio.mp3", message: "دا انتي نور حياتي كل أملي 🫂🫂 " },
+        {name: "Adham Nabulsi - Howeh El Hob ", src: "https://ia601409.us.archive.org/13/items/howeh.-el.-hob.-.-adham.-nabuls/Howeh.El.Hob.-.Adham.Nabuls.mp3", message: "🥹🥹🥹🥹" },
+        {name: "Amr Diab - El Lilady ", src: "https://ia600805.us.archive.org/32/items/02.-el-lilady-audio/02.El-Lilady_audio.mp3", message: "دا انتي نور حياتي كل أملي 🫂🫂 " },
     ]
 };
 
