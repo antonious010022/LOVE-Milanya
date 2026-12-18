@@ -1,0 +1,58 @@
+/* الدوك الثابت: كل الأغاني + الطريق. خفيف: من غير ضبابية ولا ظلال متحركة */
+.dock{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:200;width:calc(100% - 20px);max-width:540px;padding:8px 14px 4px;border-radius:22px;background:rgb(38,10,30);border:1px solid var(--line)}
+.dock-top{display:flex;align-items:center;gap:8px}
+.dock-disc{width:34px;height:34px;min-width:34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--rose),var(--deep));border:2px solid var(--rose);font-size:.9rem}
+.dock-disc img{width:100%;height:100%;object-fit:cover}
+.dock-disc.spin{animation:spin 4s linear infinite}
+.now{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem;line-height:1.6;cursor:pointer}
+.now span{margin-inline-start:6px;font-size:.75rem;opacity:.6}
+.np-ctrl{display:flex;align-items:center;gap:5px}
+.np-ctrl button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(255,194,209,.1);color:var(--cream);font-size:.8rem;cursor:pointer;padding:0}
+.np-ctrl .big{width:38px;height:38px;border:0;font-size:.95rem;color:#fff;background:linear-gradient(135deg,var(--rose),var(--deep))}
+.dock.open #listBtn{background:var(--rose);border-color:var(--rose)}
+.np-ctrl button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* قايمة كل الأغاني: بتفتح فوق الشريط */
+.drawer{display:none;margin:0 -4px 8px;padding:2px 4px;border-bottom:1px solid var(--line);max-height:min(46vh,340px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.dock.open .drawer{display:block}
+.drawer-h{text-align:center;margin:2px 0 8px;font:700 1.05rem 'Aref Ruqaa',serif;color:var(--blush)}
+.trk{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border-radius:16px;background:rgba(255,194,209,.08);border:1px solid var(--line);text-align:right}
+.trk.on{background:linear-gradient(135deg,rgba(255,111,145,.35),rgba(194,24,91,.3));border-color:var(--rose)}
+.trk-play{width:36px;height:36px;min-width:36px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:.8rem;background:linear-gradient(135deg,var(--rose),var(--deep))}
+.trk-play:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.trk-info{flex:1;min-width:0}
+.trk-info b{display:block;font-size:.95rem;line-height:1.5}
+.trk-info span{display:block;font-size:.8rem;color:var(--blush);opacity:.85;line-height:1.5}
+.eq{display:none;gap:3px;align-items:flex-end;height:14px;margin-top:4px}
+.trk.on .eq{display:flex}
+.eq i{width:4px;height:100%;border-radius:2px;background:var(--gold);transform-origin:bottom;animation:eq .6s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.2s}.eq i:nth-child(3){animation-delay:-.4s}.eq i:nth-child(4){animation-delay:-.1s}.eq i:nth-child(5){animation-delay:-.3s}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+
+/* الطريق */
+.road{position:relative;height:52px;margin:2px 4px 0;cursor:pointer;touch-action:none;user-select:none}
+.road-line{position:absolute;left:0;right:0;bottom:14px;border-bottom:3px dashed rgba(255,194,209,.35)}
+.road-fill{position:absolute;left:0;bottom:14px;height:3px;width:0;border-radius:3px;background:linear-gradient(90deg,var(--rose),var(--gold))}
+.runner{position:absolute;bottom:12px;left:0;height:40px;width:auto;transform-origin:50% 100%;pointer-events:none;transition:left .25s linear;translate:-50% 0}
+.runner.flip{scale:-1 1}
+.runner.walking{animation:rwalk .9s steps(2) infinite}
+.runner.running{transition:left .6s cubic-bezier(.3,.8,.3,1);animation:rrun .25s steps(2) infinite}
+.runner.drag{transition:none}
+@keyframes rwalk{0%,100%{margin-bottom:0}50%{margin-bottom:4px}}
+@keyframes rrun{0%,100%{margin-bottom:0;rotate:-6deg}50%{margin-bottom:8px;rotate:6deg}}
+.rt{position:absolute;bottom:-2px;left:0;font-size:.68rem;opacity:.6}.rt.end{left:auto;right:0}
+
+/* توهج دي جي ناعم حوالين الدوك: ظلال ثابتة كبيرة الغبشة، والمتغير الشفافية بس (خفيف) */
+.glow{position:absolute;inset:0;pointer-events:none;display:none}
+.dock.dj-on .glow{display:block}
+.glow i{position:absolute;inset:0;border-radius:22px;opacity:0;animation:djp 1.4s ease-in-out infinite alternate}
+.glow .a{box-shadow:0 0 46px 14px rgba(255,60,120,.5)}
+.glow .b{box-shadow:0 0 46px 14px rgba(255,190,80,.45);animation-delay:.47s}
+.glow .c{box-shadow:0 0 46px 14px rgba(90,160,255,.45);animation-delay:.93s}
+.dock.dj-fast .glow i{animation-duration:.7s}
+@keyframes djp{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.glow{display:none!important}}
+
+/* رسالة صغيرة فوق الدوك */
+.dock-toast{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,8px);opacity:0;transition:.4s;width:max-content;max-width:calc(100vw - 40px);text-align:center;line-height:1.7;padding:7px 16px;border-radius:18px;background:var(--cream);color:var(--ink);font-weight:700;font-size:.88rem;pointer-events:none}
+.dock-toast.show{opacity:1;transform:translate(-50%,0)}

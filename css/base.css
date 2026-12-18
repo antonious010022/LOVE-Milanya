@@ -1,0 +1,35 @@
+:root{--bg:#1b0a16;--bg2:#2d0f24;--rose:#ff6f91;--deep:#c2185b;--blush:#ffc2d1;--cream:#fff1f4;--gold:#ffd29a;--ink:#4a1630;
+--glass:rgba(255,194,209,.07);--line:rgba(255,194,209,.22);--glow:rgba(255,111,145,.5);
+--heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath d='M16 28S1 18 1 9a7 7 0 0 1 15-3 7 7 0 0 1 15 3c0 9-15 19-15 19z'/%3E%3C/svg%3E")}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;color:var(--cream);min-height:100vh;overflow-x:hidden;
+background:radial-gradient(ellipse at 50% -10%,#5a1a43,transparent 55%),radial-gradient(ellipse at 100% 100%,#43122f,transparent 50%),linear-gradient(180deg,var(--bg2),var(--bg));background-attachment:fixed}
+h1,h2,.display{font-family:'Aref Ruqaa',serif;font-weight:700}
+
+/* خلفية: نجوم + قلوب طايرة + "بحبك" بكل اللغات */
+.stars,.bg-fx,.bg-words{position:fixed;inset:0;pointer-events:none;overflow:hidden;contain:strict;z-index:0}
+.bg-fx{z-index:1}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.8}}
+.fx-item{position:absolute;bottom:-10%;animation:rise linear infinite;}
+@keyframes rise{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.75}90%{opacity:.5}100%{transform:translate(var(--dx,0),-115vh) rotate(var(--rot,40deg));opacity:0}}
+.word{position:absolute;color:var(--blush);opacity:.08;white-space:nowrap;font-family:'Aref Ruqaa',serif;animation:drift ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(var(--r,0))}50%{transform:translateY(-14px) rotate(var(--r,0))}}
+
+/* القلب: إطار الصورة المميز في الموقع كله */
+.heart-frame{width:var(--s,150px);aspect-ratio:32/29;filter:drop-shadow(0 0 22px var(--glow));animation:beat 2.4s ease-in-out infinite}
+.heart-img{width:100%;height:100%;display:grid;place-items:center;font-size:calc(var(--s,150px)*.35);overflow:hidden;
+background:linear-gradient(135deg,var(--rose),var(--deep));-webkit-mask:var(--heart) center/contain no-repeat;mask:var(--heart) center/contain no-repeat}
+.heart-img img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(1)}36%{transform:scale(1.05)}48%{transform:scale(1)}}
+
+.btn{padding:13px 30px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--rose),var(--deep));color:#fff;font:700 1rem 'Cairo',sans-serif;cursor:pointer;box-shadow:0 10px 28px var(--glow);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px var(--glow)}
+.btn:focus-visible,input:focus-visible,.p-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* قلوب بتطلع مكان ما تلمسي الشاشة */
+.tap-heart{position:fixed;pointer-events:none;z-index:9999;animation:tapUp 1.7s ease-out forwards}
+@keyframes tapUp{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{transform:translate(calc(-50% + var(--x)),calc(-50% - 130px)) scale(.9);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}

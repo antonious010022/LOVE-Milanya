@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='75' font-size='70' text-anchor='middle'>💗</text></svg>">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="love.css">
+<link rel="stylesheet" href="doodle.css">
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="bg-words" id="bgWords"></div>
+<div class="bg-fx" id="bgFx"></div>
+
+<section class="hero" id="heroSection">
+    <div class="heart-frame" id="heroHeart" title="دوسي عليا 💋"><div class="heart-img" id="heroImg">💗</div></div>
+    <div class="kiss" id="kiss"></div>
+    <div class="eb" id="heroEyebrow"></div>
+    <h1 id="heroTitle"></h1>
+    <div class="hero-text glass" id="heroTypewriter"></div>
+    <div class="cue" id="scrollCue"><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<section id="countdownSection">
+    <div class="head"><div class="eb" id="cdEyebrow"></div><h2 id="cdTitle"></h2></div>
+    <div class="cd-card glass">
+        <p class="cd-note" id="cdNote"></p>
+        <div class="cd-grid">
+            <div class="cbox"><b id="cdDays">00</b><span id="cdLabelDays"></span></div>
+            <div class="cbox"><b id="cdHours">00</b><span id="cdLabelHours"></span></div>
+            <div class="cbox"><b id="cdMinutes">00</b><span id="cdLabelMinutes"></span></div>
+            <div class="cbox"><b id="cdSeconds">00</b><span id="cdLabelSeconds"></span></div>
+        </div>
+        <div class="badge" id="anniversaryBadge"></div>
+    </div>
+</section>
+
+<section id="timelineSection">
+    <div class="head"><div class="eb" id="tlEyebrow"></div><h2 id="tlTitle"></h2></div>
+    <div id="timelineList"></div>
+</section>
+
+<section id="eventsSection">
+    <div class="head" id="evHead"><div class="eb" id="evEyebrow"></div><h2 id="evTitle"></h2></div>
+    <div class="ev-list" id="eventsList"></div>
+</section>
+
+<section id="letterSection">
+    <div class="chat glass">
+        <div class="chat-head">
+            <div class="avatar" id="chatAvatar">🩷</div>
+            <div><h2 id="letterTitle"></h2><div class="eb" id="letterEyebrow"></div></div>
+        </div>
+        <div id="msgs"></div>
+        <div class="seen"><span>اتقرت</span><i class="fa-solid fa-check-double"></i></div>
+        <p class="sign" id="letterSign"></p>
+    </div>
+</section>
+
+<div class="overlay" id="annivOverlay">
+    <div class="anniv glass"><h2 id="annivTitle"></h2><p id="annivText"></p><button class="btn" id="annivClose" type="button"></button></div>
+</div>
+
+<div class="overlay" id="eventModal">
+    <div class="paper">
+        <button class="x" id="eventClose" type="button" aria-label="إغلاق">&times;</button>
+        <div id="eventDoodle"></div>
+        <div class="gallery" id="eventGallery"></div>
+        <div class="m-icon" id="eventIcon"></div>
+        <div class="m-title" id="eventTitle"></div>
+        <p class="m-text" id="eventText"></p>
+        <div class="m-note" id="eventNote"></div>
+    </div>
+</div>
+
+<div class="player">
+    <div class="p-row">
+        <div class="disc" id="disc"><i class="fa-solid fa-heart"></i></div>
+        <div class="p-ctrl">
+            <button class="p-btn" id="prevBtn" type="button" aria-label="السابق"><i class="fa-solid fa-backward"></i></button>
+            <button class="p-btn p-play" id="playBtn" type="button" aria-label="تشغيل"><i class="fa-solid fa-play"></i></button>
+            <button class="p-btn" id="nextBtn" type="button" aria-label="التالي"><i class="fa-solid fa-forward"></i></button>
+        </div>
+        <div class="p-info">
+            <div class="p-top"><span class="p-name" id="songName">—</span><span class="p-num" id="songNum">0/0</span></div>
+            <div class="p-bar" id="progressBar"><div class="p-fill" id="progressFill"></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- الإعدادات -->
+<script src="config.js"></script>
+<!-- كل حدث في ملف لوحده: زودي سطر جديد هنا لأي حدث إضافي -->
+<script src="event-hayter.js"></script>
+<script src="event-kebert-sana.js"></script>
+<script src="event-bel-ain.js"></script>
+<!-- كل قسم في ملف لوحده -->
+<script src="util.js"></script>
+<script src="bg.js"></script>
+<script src="hero.js"></script>
+<script src="countdown.js"></script>
+<script src="timeline.js"></script>
+<script src="doodle-art.js"></script>
+<script src="walk-art.js"></script>
+<script src="doodle.js"></script>
+<script src="events.js"></script>
+<script src="letter.js"></script>
+<script src="player.js"></script>
+<script src="fun.js"></script>
+</body>
+</html>
